@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JSON Contract Inferencer</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>JSON Contract Inferencer</h1>
+  <p class="summary">Infers a structural JSON contract (required vs optional keys, observed types, array item shapes, nullability, per-field confidence) from pasted example responses, then reports every violation in a new response as a flat copyable list; contracts export and re-import as JSON for offline team checks.</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>1. Example responses</h2>
+    <p class="hint">Paste one JSON value, or several separated by a line containing only <code>---</code>. Each block is one example.</p>
+    <textarea id="examples" spellcheck="false" placeholder='{"id": 1, "name": "a", "tags": ["x"]}
+---
+{"id": 2, "name": null, "tags": []}'></textarea>
+    <div class="row">
+      <button id="inferBtn" type="button">Infer contract</button>
+      <button id="sampleBtn" type="button" class="ghost">Load sample</button>
+      <span id="inferStatus" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2. Inferred contract</h2>
+    <div id="contractView" class="contract"><p class="muted">No contract yet.</p></div>
+    <div class="row">
+      <button id="exportBtn" type="button" disabled>Export contract JSON</button>
+      <button id="copyContractBtn" type="button" class="ghost" disabled>Copy contract JSON</button>
+    </div>
+    <textarea id="contractJson" class="mono" spellcheck="false" readonly placeholder="Exported contract appears here"></textarea>
+  </section>
+
+  <section class="panel">
+    <h2>3. Import a saved contract</h2>
+    <p class="hint">Paste a previously exported contract to check payloads offline later.</p>
+    <textarea id="importJson" class="mono" spellcheck="false" placeholder='{"version":1,"root":{...}}'></textarea>
+    <div class="row">
+      <button id="importBtn" type="button">Import contract</button>
+      <span id="importStatus" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>4. Check a new response</h2>
+    <textarea id="candidate" spellcheck="false" placeholder='{"id": 3, "name": "c", "tags": ["y"], "extra": true}'></textarea>
+    <div class="row">
+      <button id="checkBtn" type="button" disabled>Check response</button>
+      <button id="copyViolationsBtn" type="button" class="ghost" disabled>Copy violations</button>
+      <span id="checkStatus" class="status" role="status"></span>
+    </div>
+    <pre id="violations" class="violations" aria-live="polite"></pre>
+  </section>
+</main>
+
+<footer>
+  <p>Runs entirely offline in your browser. No network requests.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
